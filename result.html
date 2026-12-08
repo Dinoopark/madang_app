@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>마당서점 도서관리 프로그램</title>
+</head>
+<body>
+    <h2>마당서점 도서관리 프로그램</h2>
+    <ul>
+        <li>0. 모든 도서보기</li>
+        <li>1. 도서 찾기</li>
+        <li>2. 도서 등록하기</li>
+        <li>3. 도서 지우기</li>
+        <li>4. 종료하기</li>
+    </ul>
+    <form action="{{url_for('menu')}}">
+        원하는 번호를 선택하세요: <input type="text" name="menu_id"> <input type="submit" value="확인">
+    </form>
+
+    {% if menu_id == '0' %}
+        <h2>{{menu_id}}번 모든 도서보기를 선택하였습니다.</h2>
+    {% elif menu_id == '1' %}
+        <h2>키워드: {{bookname}}</h2>
+    {% elif menu_id == '2' %}
+        <h2>등록한 도서: {{bookname}}</h2>
+    {% elif menu_id == '3' %}
+        <h2>삭제한 도서: {{bookname}}</h2>
+    {% elif menu_id == '4' %}
+        <h2>{{menu_id}}번 종료하기를 선택하였습니다.</h2>
+    {% else %}
+        <h2>잘못 입력하였습니다.</h2>
+    {% endif %}
+    <ul>
+        {% for n in my_list %}
+        <li>{{n}}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
